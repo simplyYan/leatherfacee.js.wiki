@@ -269,3 +269,29 @@ LefaceCrossPlatform({
 });
 ```
 If tablet-specific styles are not provided, the function gracefully handles the absence of the "Tablet" key, ensuring compatibility with a wide range of configurations.
+
+## LefaceUtils
+```javascript
+// Loading external CSS
+LefaceUtils.loadExternalCSS('https://example.com/styles.css');
+
+// Loading an external JS
+LefaceUtils.loadExternalJS('https://example.com/script.js').then(() => {
+    console.log('Script loaded!');
+}).catch((error) => {
+    console.error('FATAL ERROR:', error);
+});
+
+// Insert HTML
+LefaceUtils.insertHTML('#myElement', '<p>Inserted content</p>');
+
+// Modifying an element's attributes
+LefaceUtils.setElementAttribute('#myElement', 'data-test', 'valor');
+
+// Switching the visibility of an element
+LefaceUtils.toggleVisibility('#myElement');
+
+// Sanitize HTML
+const sanitizedHTML = LefaceUtils.sanitizeHTML('<p onclick="alert(1)">Text</p>');
+console.log(sanitizedHTML);
+```
