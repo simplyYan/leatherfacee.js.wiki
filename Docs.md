@@ -435,14 +435,14 @@ document.addEventListener('DOMContentLoaded', () => {
 ## Leatherlang
 Leatherlang is a simple markup language for building interfaces in a simple way. It is already included in Leatherfacee, and you can use it at any time. 
 Leatherlang lets you only react to clicks. Hover effects can usually be achieved in CSS and other events are simply out of the scope of this language. By keeping its feature set light and focused, uilang aims to lower the barriers to entry into programming.
-Here's an example:
+Here's an example of the Leatherlang language:
 ```javascript
 when click on "h4" removes class "active" on "h4.active"
 when click on "h1" removes class "open" on "h1.open"
 when click on ".rsvp" adds class "open" on "#overlay"
 when click on ".close, .confirm" removes class "open" on "#overlay"
 ```
-Here's a complete real-life example:
+- **Here's a complete real-life example:**
 ```html
 <!doctype html>
 <meta charset=utf-8>
@@ -467,3 +467,9 @@ Here's a complete real-life example:
 </html>
 ```
 Leatherlang is inspired by `uilang`, but with several differences such as semantics and integration, which works directly in JavaScript.
+To use Leatherlang, all you need is Leatherfacee. Whenever you want to use Leatherlang code, you just need to create a Leatherlang instance and use the **Code** function, as in the code below:
+```javascript
+const lelang = new Leatherlang();
+lelang.Code('when click on ".hide" adds class "hidden" on "#notification"');
+```
+Remember that you can name the instance whatever you want, the name “lelang” was chosen because it is short and an abbreviation, but you can use any name.
