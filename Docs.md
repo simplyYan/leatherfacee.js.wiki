@@ -477,7 +477,7 @@ And obviously, you can use multiple lines to write your Leatherlang code, see:
 ```javascript
 const lelang = new Leatherlang();
 lelang.Code(`
-clicking on "h1" removes class "open" on "h1.open"
-clicking on "h1" adds class "open" on "target"
+when click on "h1" removes class "open" on "h1.open"
+when click on "h1" adds class "open" on "target"
 `);
 ```
