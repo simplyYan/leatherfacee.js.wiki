@@ -225,3 +225,47 @@ const myService = lefaceService.get('myService');
 lefaceFactory.register('myFactory', (arg1, arg2) => new MyClass(arg1, arg2));
 const myInstance = lefaceFactory.create('myFactory', 'arg1', 'arg2');
 ```
+
+## LefaceCrossPlatform
+
+### Purpose
+The primary objective of the `LefaceCrossPlatform` function is to simplify the process of delivering customized stylesheets tailored to specific device platforms. By detecting the user's device characteristics, such as screen size and platform type, it ensures an optimized browsing experience across different devices.
+
+### Function Signature
+```javascript
+LefaceCrossPlatform(styles)
+```
+
+### Parameters
+- `styles` (object): An object containing key-value pairs where the keys represent different device platforms (e.g., "Desktop", "Mobile", "Tablet") and the values specify the corresponding CSS file paths.
+
+### Usage
+To utilize the `LefaceCrossPlatform` function effectively, follow these steps:
+
+1. **Include the Function**: Ensure that the `LefaceCrossPlatform` function is accessible within your JavaScript environment. You can either define it inline or include it from an external script file.
+
+2. **Call the Function**: Invoke the `LefaceCrossPlatform` function within your code, passing an object containing CSS file paths mapped to specific device platforms as an argument.
+
+3. **Define CSS Paths**: Provide CSS file paths for each targeted platform. These paths should point to the respective CSS files containing the styles intended for desktops, mobile devices, and tablets.
+
+4. **Implementation**: Integrate the `LefaceCrossPlatform` function call into your web application's initialization code, typically within the `window.onload` event handler or at an appropriate initialization phase.
+
+### Examples
+#### Basic Usage
+```javascript
+LefaceCrossPlatform({
+    "Desktop": "styles/desktop.css",
+    "Mobile": "styles/mobile.css",
+    "Tablet": "styles/tablet.css"
+});
+```
+In this example, the function is configured to load different CSS files based on the user's device platform. For desktops, it loads "desktop.css," for mobile devices, it loads "mobile.css," and for tablets, it loads "tablet.css."
+
+#### Optional Tablet CSS
+```javascript
+LefaceCrossPlatform({
+    "Desktop": "styles/desktop.css",
+    "Mobile": "styles/mobile.css"
+});
+```
+If tablet-specific styles are not provided, the function gracefully handles the absence of the "Tablet" key, ensuring compatibility with a wide range of configurations.
