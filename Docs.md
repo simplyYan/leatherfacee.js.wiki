@@ -432,3 +432,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 ```
+## Leatherlang
+Leatherlang is a simple markup language for building interfaces in a simple way. It is already included in Leatherfacee, and you can use it at any time. Here's an example:
+```javascript
+when click on "h4" removes class "active" on "h4.active"
+when click on "h1" removes class "open" on "h1.open"
+clicking on ".rsvp" adds class "open" on "#overlay"
+clicking on ".close, .confirm" removes class "open" on "#overlay"
+```
+Here's a complete real-life example:
+```html
+<!doctype html>
+<meta charset=utf-8>
+<title>Example</title>
+<head>
+    <link rel=stylesheet href="style.css">
+</head>
+<body>
+    
+<div id=notification>
+  <p>You have 3 unread messages.</p>
+  <button class=hide>Hide</button>
+</div>
+
+<script src="leatherfacee.js"></script>
+
+<script>
+    const lelang = new Leatherlang();
+    lelang.Code('when click on ".hide" adds class "hidden" on "#notification"');
+</script>
+</body>
+</html>
+```
