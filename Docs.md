@@ -295,3 +295,115 @@ LefaceUtils.toggleVisibility('#myElement');
 const sanitizedHTML = LefaceUtils.sanitizeHTML('<p onclick="alert(1)">Text</p>');
 console.log(sanitizedHTML);
 ```
+## LefaceRequests
+### Basic Usage
+
+#### GET Requests
+
+To make a GET request, you need to provide the URL of the resource you want to access and a callback function to handle the response.
+
+```javascript
+LefaceRequests.get('https://api.example.com/data', function(response) {
+    console.log(response); // Here you can process the response
+});
+```
+#### POST Requests
+
+To make a POST request, in addition to the URL, you need to provide the data to be sent as a JavaScript object and a callback function to handle the response.
+
+```javascript
+var data = { name: 'John', age: 25, city: 'New York' };
+LefaceRequests.post('https://api.example.com/submit', data, function(response) {
+    console.log(response); // Here you can process the response
+});
+```
+### More Details
+
+#### Error Handling
+
+Lymple automatically handles network errors, such as connection failures or unexpected server responses. You can add error handlers to your callback function to deal with these situations.
+
+```javascript
+LefaceRequests.get('https://api.example.com/data', function(response) {
+    console.log(response);
+}, function(error) {
+    console.error('An error occurred:', error);
+});
+```
+#### Sending Custom Headers
+
+You can send custom headers with your requests, such as authorization or content headers. Simply add an object containing the desired headers as the last parameter.
+
+```javascript
+var headers = { 'Authorization': 'Bearer token123' };
+LefaceRequests.get('https://api.example.com/data', function(response) {
+    console.log(response);
+}, null, headers);
+```
+### Examples
+
+- **GET Request**: Fetching weather data from a weather API.
+
+```javascript
+LefaceRequests.get('https://api.weatherapi.com/forecast.json?key=YOUR_API_KEY&q=London', function(response) {
+    console.log(response);
+});
+```
+- **POST Request**: Sending form data to the server.
+
+```javascript
+var data = { name: 'Maria', age: 30, city: 'Rio de Janeiro' };
+LefaceRequests.post('https://api.example.com/submit', data, function(response) {
+    console.log(response);
+});
+```
+- **GENERAL EXAMPLE**:
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/gh/simplyYan/lympleRequest@main/lymple.js"></script>
+</head>
+<body>
+    <input type="text" name="nome" id="nome" placeholder="Type yout name">
+    <button onclick="send()">Send</button>
+    <script>
+        function send() {
+            var nome = document.getElementById("nome").value;
+            var data = { name: nome }
+
+            LefaceRequests.post('index.php', data, function(response) {
+                console.log(data)
+                console.log(response);
+            }, { 'Content-Type': 'application/json' });
+        }
+    </script>
+</body>
+</html>
+```
+```php
+<?php
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $data = json_decode(file_get_contents("php://input"), true);
+
+    if (isset($data['name'])) {
+
+        $name = $data['name'];
+
+        echo "The name sent is: " . $name;
+    } else {
+
+        http_response_code(400);
+        echo "The 'name' field was not found in the data.";
+    }
+} else {
+
+    http_response_code(405);
+    echo "Method not allowed. Only POST requests are accepted.";
+}
+?>
