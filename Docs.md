@@ -473,3 +473,11 @@ const lelang = new Leatherlang();
 lelang.Code('when click on ".hide" adds class "hidden" on "#notification"');
 ```
 Remember that you can name the instance whatever you want, the name “lelang” was chosen because it is short and an abbreviation, but you can use any name.
+And obviously, you can use multiple lines to write your Leatherlang code, see:
+```javascript
+const lelang = new Leatherlang();
+lelang.Code(`
+clicking on "h1" removes class "open" on "h1.open"
+clicking on "h1" adds class "open" on "target"
+`);
+```
