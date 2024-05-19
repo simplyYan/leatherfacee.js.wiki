@@ -321,7 +321,7 @@ LefaceRequests.post('https://api.example.com/submit', data, function(response) {
 
 #### Error Handling
 
-Lymple automatically handles network errors, such as connection failures or unexpected server responses. You can add error handlers to your callback function to deal with these situations.
+LefaceRequests automatically handles network errors, such as connection failures or unexpected server responses. You can add error handlers to your callback function to deal with these situations.
 
 ```javascript
 LefaceRequests.get('https://api.example.com/data', function(response) {
