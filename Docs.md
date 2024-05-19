@@ -407,3 +407,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     echo "Method not allowed. Only POST requests are accepted.";
 }
 ?>
+```
+## LefaceValidator
+```
+const isRequired = (value) => value ? null : 'This field is required.';
+const isEmail = (value) => /\S+@\S+\.\S+/.test(value) ? null : 'This field must be a valid email address.';
+const minLength = (length) => (value) => value.length >= length ? null : `This field must be at least ${length} characters long.`;
+
+// Exemplo de uso
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('#myForm');
+    const validator = new LefaceValidator(form);
+
+    validator.addValidation('username', [isRequired, minLength(5)]);
+    validator.addValidation('email', [isRequired, isEmail]);
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (validator.validate()) {
+            alert('Form is valid!');
+        } else {
+            alert('Please correct the errors in the form.');
+        }
+    });
+});
+```
