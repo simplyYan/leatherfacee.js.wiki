@@ -135,7 +135,7 @@ Generate a static site from registered components.
 
 ### StaticSiteGenerator
 
-- **generate()**: Generate static HTML files for all registered components and package them into a ZIP file.
+- **generate()**: Generate static HTML files for all registered components and package them into a ZIP file. Requires [JSZip](https://stuk.github.io/jszip/)
 
 ### Example
 
