@@ -433,12 +433,14 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 ```
 ## Leatherlang
-Leatherlang is a simple markup language for building interfaces in a simple way. It is already included in Leatherfacee, and you can use it at any time. Here's an example:
+Leatherlang is a simple markup language for building interfaces in a simple way. It is already included in Leatherfacee, and you can use it at any time. 
+Leatherlang lets you only react to clicks. Hover effects can usually be achieved in CSS and other events are simply out of the scope of this language. By keeping its feature set light and focused, uilang aims to lower the barriers to entry into programming.
+Here's an example:
 ```javascript
 when click on "h4" removes class "active" on "h4.active"
 when click on "h1" removes class "open" on "h1.open"
-clicking on ".rsvp" adds class "open" on "#overlay"
-clicking on ".close, .confirm" removes class "open" on "#overlay"
+when click on ".rsvp" adds class "open" on "#overlay"
+when click on ".close, .confirm" removes class "open" on "#overlay"
 ```
 Here's a complete real-life example:
 ```html
@@ -464,3 +466,4 @@ Here's a complete real-life example:
 </body>
 </html>
 ```
+Leatherlang is inspired by `uilang`, but with several differences such as semantics and integration, which works directly in JavaScript.
