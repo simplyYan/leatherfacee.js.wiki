@@ -409,12 +409,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 ?>
 ```
 ## LefaceValidator
-```
+```javascript
 const isRequired = (value) => value ? null : 'This field is required.';
 const isEmail = (value) => /\S+@\S+\.\S+/.test(value) ? null : 'This field must be a valid email address.';
 const minLength = (length) => (value) => value.length >= length ? null : `This field must be at least ${length} characters long.`;
 
-// Exemplo de uso
+// Example
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.querySelector('#myForm');
     const validator = new LefaceValidator(form);
